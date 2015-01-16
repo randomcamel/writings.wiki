@@ -1,5 +1,3 @@
-# Convert Your Bash Scripts With Chef
-
 Chef is a mighty set of tools that can automate and verify your infrastructure, but its full power is a lot to digest. Most of us learn new tools by trying them out for an hour or two, and that's usually we make a decision. Today I want to show how you can get real value out of Chef real fast, maybe on a Friday afternoon with a couple of hours set aside for experimenting, by replacing a shell script with a list of Chef declarations.
 
 Before we get started, it's worth mentioning that a Chef runlist **describes** the desired final state of a system, rather than providing a list of actions to execute. In other words, each Chef resource triggers code like this:
@@ -152,7 +150,7 @@ cron "backup_config" do
 end
 ```
 
-A couple more like that, and now I have up-to-date backups of the config, the playlists, and the MySQL data. Boom. I deleted and re-created the VM a few times--once or twice, it was just for fun. Chef re-built it identically every time. If something goes wrong, wonder of wonders, it stops and tells me.
+A couple more like that, and now I have up-to-date backups of the config, the playlists, and the MySQL data. Boom. I deleted and re-created the VM a few times--once or twice, it was just for fun. Chef re-built it identically every time. If something goes wrong, wonder of wonders, it stops and tells me. It's true, the `chef-apply` script has a few more lines in it. It's also more reliable and has more features than the original.
 
 The deep truth about Chef is that it's not doing anything clever, which is a real relief to those of us who think "clever" means "hard to debug." It's simply doing all the checking ("is this file present and with the right contents?") and cross-platform implementation ("use apt-get on Debian, Yum on RHEL, pkg_config on FreeBSD...") that we would find tedious and error-prone. It does all this always and only in the order we tell it to.
 
