@@ -46,7 +46,7 @@ This mostly worked, but it's surprisingly brittle for an 8-line shell script. Th
 With the most recent maintenance of my host server, I decided I'd had enough, and I converted it using `chef-apply`. `chef-apply` is a tool that ships with Chef, and it basically lets you pretend Chef is a scripting language: no recipes, no directory structure, just a single file of Chef resources. You can even shebang a `chef-apply` script as you would a shell script:
 
 ```
-#!/opt/chef/bin/chef-apply
+#!/usr/bin/env chef-apply
 ```
 
 I went through my original Bash script line by line to convert it to Chef.
@@ -158,3 +158,5 @@ A couple more like that, and now I have up-to-date backups of the config, the pl
 The deep truth about Chef is that it's not doing anything clever, which is a real relief to those of us who think "clever" means "hard to debug." It's simply doing all the checking ("is this file present and with the right contents?") and cross-platform implementation ("use apt-get on Debian, Yum on RHEL, pkg_add/pkgng on FreeBSD...") that we would find tedious and error-prone. It does all this always and only in the order we tell it to.
 
 `chef-apply` is sort of "Chef Lite": missing access to many Chef features, but definitely Chef's quick **Get Stuff Done** tool. And when you're ready for the full power of Chef, you have a foundation of cross-platform code you can copy into your recipes.
+
+*[is there a way to put the old and new scripts side by side?]*
