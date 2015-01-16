@@ -1,5 +1,7 @@
 Chef is a mighty set of tools that can automate and verify your infrastructure, but its full power is a lot to digest. Most of us learn new tools by trying them out for an hour or two, and that's usually we make a decision. Today I want to show how you can get real value out of Chef real fast, maybe on a Friday afternoon with a couple of hours set aside for experimenting, by replacing a shell script with a list of Chef declarations.
 
+### A Brief Note
+
 Before we get started, it's worth mentioning that a Chef runlist **describes** the desired final state of a system, rather than providing a list of actions to execute. In other words, each Chef resource triggers code like this:
 
     if system state already matches what the resource describes
@@ -19,6 +21,8 @@ end
 Chef will check to see if the file is there with that content, and only update it (or create it) if needed.
 
 For the times when life is not that cut and dried, we have the `execute` resource to run some shell code. Even then, we can add a `not_if` or `only_if` condition to prevent it from executing on every Chef run.
+
+### You're still talking. You told me this would be useful.
 
 Enough! It's Friday afternoon, I want to try out Chef, and I want to get something done!
 
