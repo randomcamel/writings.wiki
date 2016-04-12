@@ -7,3 +7,13 @@
 - ...mount options and their keywords vary immensely across platforms and versions, and there is no hope of accurately tracking them. In other words, we cannot reliably get the current set of options for a mount.
 
 - The resource doesn't distinguish between a mounted filesystem and an entry in /etc/fstab, and in fact tries to manage /etc/fstab directly, and uses it for some of its mounted filesystem shenanigans.
+
+
+***
+## Going Forward
+
+### Mount Behavior
+- Add an `unmount_ok` boolean attribute. If this is false, refuse to unmount a filesystem unless the `:umount` action is specified. The Chef client run fails in this case.
+
+### Options Behavior
+- A clear path for this probably involves putting 
