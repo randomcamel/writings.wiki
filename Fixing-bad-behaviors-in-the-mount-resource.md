@@ -16,4 +16,5 @@
 - Add an `unmount_ok` boolean attribute, which defaults to `false`. If this is false, refuse to unmount a filesystem unless the `:umount` (not `:remount`) action is explicitly specified. The CCR then fails-safe, by never implicitly unmounting a filesystem.
 
 ### Options Behavior
-- A clear path for this probably involves putting 
+- We default the `:options` attributes to the string `"defaults"`, which many systems will translate to a reasonable set of defaults.
+- If the user sets `:options` to something else, they must specify _all_ the mount options: the `mount` resource will not merge their options with the defaults.
