@@ -13,7 +13,7 @@
 ## Going Forward
 
 ### Mount Behavior
-- Add an `unmount_ok` boolean attribute. If this is false, refuse to unmount a filesystem unless the `:umount` action is specified. The Chef client run fails in this case.
+- Add an `unmount_ok` boolean attribute, which defaults to `false`. If this is false, refuse to unmount a filesystem unless the `:umount` (not `:remount`) action is explicitly specified. The CCR then fails-safe, by never implicitly unmounting a filesystem.
 
 ### Options Behavior
 - A clear path for this probably involves putting 
